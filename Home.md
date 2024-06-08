@@ -217,7 +217,7 @@ javascript:fetch("http://127.0.0.1:81/gather/" + window.location.href,{mode:"no-
 
 ### 主页面
 
-![主界面](https://raw.githubusercontent.com/systemmin/wxdown/master/doc/2.jpg)
+![主界面](https://raw.githubusercontent.com/systemmin/wxdown/master/doc/5.jpg)
 
 ### 文章列表
 
