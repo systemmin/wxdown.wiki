@@ -11,31 +11,38 @@
 
 公众号文章离线保存
 
-- 文件资源：支持图片，音频，视频（不含视频号，第三方视频资源）保存
+- 文件资源：支持图片、音频、视频（不含视频号，第三方视频资源）保存
 
-- 操作系统： window（不支持 win7），Mac，Linux，Docker（自行构建）
-- 文章资源：标签合集，首页合集，单个文章（不支持获取历史）
+- 操作系统： window（不支持 win7）、Mac、Linux、Docker（自行构建）
+- 文章资源：标签合集，首页合集，单个文章（**不支持获取历史**）
 - 支持将 HTML 文章转换为 PDF 格式（需安装 [wkhtmltopdf](https://wkhtmltopdf.org/downloads.html)）
 - 支持 HTTP 基础认证（公网部署最好开启认证模式，防止有人瞎搞）
 - 支持图片直接转 `base64` （本地将不存储图片）
 
 ## 安装和运行
 
+解压`zip`免安装版双击 `wxdown` 或 `cmd` 执行 `wxdown` 启动就 ok 了。浏览器访问 http://127.0.0.1:81
+
 - [Window](./Window.md)
 - [Linux](./Linux.md)
 - [ Mac](./Mac.md)
 
-**简单使用会下载和安装就可以了，后面都基本没啥用了**😄😄，不用再看了
+### 主界面
+
+![home](./access/home.jpg)
 
 ## 目录结构
 
-- `web`：HTML 页面，很简单也可以自己修改
-  - `index.html` 主页面
-  - `images.html` 图片预览页面
-- `config.yaml`：系统全局配置文件
-- `wxdown-1.0.0` 可执行文件，程序入口
+### 软件目录
 
- `config.yaml`
+```shell
+├─data # 下载资源目录
+├─web  # 管理端页面
+├─wxdown # 可执行文件，软件启动入口
+└─wkhtmltopdf.exe # html 转 pdf 程序
+```
+
+### 配置文件
 
 ```yaml
 # 服务端口
@@ -44,12 +51,17 @@ port: 81
 # 本地数据文件存储路径
 path: ./data
 
+# 启动时在默认浏览器打开
+# true 开启 false 关闭 默认：true
+browser: true
+
 # HTML 转 PDF 配置
 # 下载 wkhtmltopdf 路径 https://wkhtmltopdf.org/downloads.html
-# window 建议下载后将 wkhtmltopdf目录下载所有内容拷贝到项目根目录下
+# window 环境无需下载，已包含 wkhtmltopdf.exe。
+# 如果你单独安装了 wkhtmltopdf 请删除根目录下 wkhtmltopdf.exe
 wkhtmltopdf:
   # true 开启 false 关闭 默认关闭
-  enable: false
+  enable: true
   # linux 例如：/usr/local/wkhtmltopdf/bin/
   # window 例如：E:\Program Files\wkhtmltopdf\bin
   path:
@@ -57,13 +69,24 @@ wkhtmltopdf:
 # 采集线程配置
 thread:
   # 同时下载 HTML 线程数量
-  html: 5
+  html: 10
   # 同时下载图片线程数量
-  image: 10
+  image: 20
+
+# 图片转 base64 格式，系统不会下载图片，页面直接嵌入 base64 字符串
+# true 开启 false 关闭（默认）
+base64: false
+
+# http 基础认证
+auth:
+  # true 开启 false 关闭 默认关闭
+  enable: false
+  # 用户 账号：密码
+  users:
 ```
 
 
-## 接口
+## 高级操作
 
 ### 采集接口
 
@@ -76,7 +99,7 @@ thread:
 |                             | HEAD     | /gather/https://mp.weixin.qq.com/1 | 无                                                           |
 |                             | POST     | /gather/                           | ["https://mp.weixin.qq.com/1","https://mp.weixin.qq.com/2",...] |
 
-#### 书签脚本
+### 书签脚本
 
 注意⚠️：如果启动软件的机器和浏览文章的机器不是一台机器，使用局域网 `IP`（192.168.0.xxx）替换 `127.0.0.1`
 
@@ -90,6 +113,8 @@ javascript:fetch("http://127.0.0.1:81/gather/" + window.location.href,{mode:"no-
 2. 打开浏览器公众号文章
 3. 点击上面添加的**书签脚本**软件会自动采集
 
+### 苹果快捷指令
+
 ### 资源接口
 
 | 地址                         | 请求方式 | 请求参数 | 请求体 |
@@ -101,26 +126,3 @@ javascript:fetch("http://127.0.0.1:81/gather/" + window.location.href,{mode:"no-
 | 地址                      | 请求方式 | 请求参数         | 请求体 |
 | ------------------------- | -------- | ---------------- | ------ |
 | http://127.0.0.1:81/open/ | GET      | /open/公众号名称 | 无     |
-
-## 使用示例
-
-### 主页面
-
-![主界面](https://raw.githubusercontent.com/systemmin/wxdown/master/doc/5.jpg)
-
-### 文章列表
-
-![文章列表](https://raw.githubusercontent.com/systemmin/wxdown/master/doc/1.jpg)
-
-### 图片库
-
-![图库](https://raw.githubusercontent.com/systemmin/wxdown/master/doc/3.jpg)
-
-## 开发和贡献
-
-本软件使用 Go 语言开发，欢迎开发者贡献代码或提出改进建议。请在 [GitHub](https://github.com/systemmin/wxdown/issues) 上提交 issue 或 pull request。
-
-## 注意事项
-
-- 请勿传播未经授权的文章或图片。
-- 在保存、转换文章或管理图片时，请注意版权和法律规定。
