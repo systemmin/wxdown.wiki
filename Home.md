@@ -85,29 +85,82 @@ auth:
   users:
 ```
 
-
 ## 高级操作
 
-### 采集接口
-
-- `GET`仅支持单次下载，`POST` 支持批量提交，请求头类型 `JSON` 格式
-- http://127.0.0.1:81/gather/+需采集地址。就可以直接把地址发给采集软件
-
-| 地址                        | 请求方式 | 请求参数                           | 请求体                                                       |
-| --------------------------- | -------- | ---------------------------------- | ------------------------------------------------------------ |
-| http://127.0.0.1:81/gather/ | GET      | /gather/https://mp.weixin.qq.com/1 | 无                                                           |
-|                             | HEAD     | /gather/https://mp.weixin.qq.com/1 | 无                                                           |
-|                             | POST     | /gather/                           | ["https://mp.weixin.qq.com/1","https://mp.weixin.qq.com/2",...] |
-
+### 接口信息
+- **接口地址：** `http://127.0.0.1:81/gather` 
+- **合集接口地址：** `http://127.0.0.1:81/collect` 
+- **支持方法：** POST、HEAD、GET
+#### 1. POST 文章采集
+- **功能描述：** 文章采集
+- **请求格式：** JSON
+- **请求参数：**
+| 参数名 | 类型   | 必填 | 描述         |
+| ------ | ------ | ---- | ------------ |
+| folder | string | 否   | 文件名称     |
+| urls   | array  | 是   | 文章地址列表 |
+- **请求示例：**
+```json
+{
+  "folder": "example",
+  "urls": ['https://www.example.com/1','https://www.example.com/2'],
+}
+```
+- **响应格式：** JSON
+- **响应参数：**
+| 参数名    | 类型   | 描述                     |
+| --------- | ------ | ------------------------ |
+| code      | Int    | 状态码 200 成功 500 失败 |
+| success   | bool   | 成功true失败false        |
+| msg       | string | 操作结果描述             |
+| timestamp | long   | 时间戳                   |
+- **响应示例：**
+```json
+{
+    "code": 200,
+    "success": true,
+    "msg": "操作成功",
+    "timestamp": 1728722608087
+}
+```
+#### 2. GET|HEAD 文章采集
+- **功能描述：** 单个文章地址采集
+- **接口地址：** `http://127.0.0.1:81/gather` 
+- **合集接口地址：** `http://127.0.0.1:81/collect` 
+- **请求参数：**
+| 参数名 | 类型   | 必填 | 描述     |
+| ------ | ------ | ---- | -------- |
+| url    | string | 否   | 文章地址 |
+- **请求示例：**
+  - `http://127.0.0.1:81/gather/https://www.example.com/1`：单个文章地址采集
+  - `http://127.0.0.1:81/collect/https:/mp.weixin.qq.com/mp/appmsgalbum?xxxxxxxxx`：合集地址采集
+- **响应格式：** JSON
+- **响应示例：**
+```json
+{
+    "code": 200,
+    "success": true,
+    "msg": "操作成功",
+    "timestamp": 1728722608087
+}
+```
 ### 书签脚本
 
-注意⚠️：如果启动软件的机器和浏览文章的机器不是一台机器，使用局域网 `IP`（192.168.0.xxx）替换 `127.0.0.1`
+注意：如果启动软件的机器和浏览文章的机器不是一台机器，使用局域网 `IP`（192.168.0.xxx）替换 `127.0.0.1`
+
+#### 单文章脚本：
 
 ```js
 javascript:fetch("http://127.0.0.1:81/gather/" + window.location.href,{mode:"no-cors"});
 ```
 
-使用方法：
+#### 合集脚本：
+
+```js
+javascript:fetch("http://127.0.0.1:81/collect/" + window.location.href,{mode:"no-cors"});
+```
+
+#### 使用方法：
 
 1. 浏览器书签栏➡️右键➡️添加网页...➡️名称：随便你能记住就行➡️网址：输入下面`js`脚本
 2. 打开浏览器公众号文章
@@ -115,14 +168,17 @@ javascript:fetch("http://127.0.0.1:81/gather/" + window.location.href,{mode:"no-
 
 ### 苹果快捷指令
 
-### 资源接口
+- [ ] TODO
 
-| 地址                         | 请求方式 | 请求参数 | 请求体 |
-| ---------------------------- | -------- | -------- | ------ |
-| http://127.0.0.1:81/articles | GET      | 无       | 无     |
+### 开启 HTTP 基础认证如何使用接口
 
-### 打开文件夹接口
+在 `headers` 增加认证信息，`Basic YWRtaW46MTIzNDU2`，`YWRtaW46MTIzNDU2` 等于 `账号:密码` base64 之后得到的结果。
 
-| 地址                      | 请求方式 | 请求参数         | 请求体 |
-| ------------------------- | -------- | ---------------- | ------ |
-| http://127.0.0.1:81/open/ | GET      | /open/公众号名称 | 无     |
+```js
+Authorization：Basic YWRtaW46MTIzNDU2
+```
+
+
+
+
+
