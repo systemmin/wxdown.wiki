@@ -105,8 +105,11 @@ auth:
 - **请求示例：**
 ```json
 {
-  "folder": "example",
-  "urls": ['https://www.example.com/1','https://www.example.com/2'],
+    "folder": "example",
+    "urls": [
+        "https://www.example.com/1",
+        "https://www.example.com/2"
+    ]
 }
 ```
 - **响应格式：** JSON
