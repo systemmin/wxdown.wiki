@@ -23,7 +23,7 @@
 
 解压`zip`免安装版双击 `wxdown` 或 `cmd` 执行 `wxdown` 启动就 ok 了。浏览器访问 http://127.0.0.1:81
 
-- [Window](Window)
+- [Windows](Windows)
 - [Linux](Linux)
 - [ Mac](Mac)
 
