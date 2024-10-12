@@ -23,9 +23,9 @@
 
 解压`zip`免安装版双击 `wxdown` 或 `cmd` 执行 `wxdown` 启动就 ok 了。浏览器访问 http://127.0.0.1:81
 
-- [Window](./Window.md)
-- [Linux](./Linux.md)
-- [ Mac](./Mac.md)
+- [Window](Window)
+- [Linux](Linux)
+- [ Mac](Mac)
 
 ### 主界面
 
@@ -144,7 +144,7 @@ auth:
 
 | 参数名 | 类型   | 必填 | 描述     |
 | ------ | ------ | ---- | -------- |
-| url    | string | 否   | 文章地址 |
+| url    | string | 是   | 文章地址 |
 
 
 - **请求示例：**
